@@ -5,11 +5,10 @@ import {Home} from './pages/homePage/Home'
 import {ProtectedRoute} from './components/ProtectedRoute'
 import {Profile} from './pages/profilePage/Profile'
 import { Resume } from './pages/resumePage/Resume';
-import OrganizationHome from './components/organization/OrganizationHome';
 
 export function App() {
   const [showAuth, setShowAuth] = useState('start');
-  const [role, setRole] = useState('user'); // для примера
+
   console.log(showAuth)
   return (
     <Router>
@@ -31,12 +30,6 @@ export function App() {
         <Route path='/profile/resume' element={
             <ProtectedRoute>
               <Resume/>
-            </ProtectedRoute>
-          }
-        />
-        <Route path='/organization' element={
-            <ProtectedRoute>
-              <OrganizationHome/>
             </ProtectedRoute>
           }
         />
